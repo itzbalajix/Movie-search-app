@@ -46,7 +46,43 @@
       </div>
     </div>
   </header>
-  
+
+  <section class="relative pt-16 pb-10 overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none opacity-5">
+      <div class="absolute top-0 left-1/4 w-px h-full bg-[#E8B84B]"></div>
+      <div class="absolute top-0 right-1/4 w-px h-full bg-[#E8B84B]"></div>
+    </div>
+    <div class="max-w-3xl mx-auto px-4 text-center">
+      <p class="text-[#E8B84B] text-sm tracking-[0.3rem] uppercase mb-3">Powered by OMDb</p>
+      <h1 class="font-display text-6xl sm:text-8xl tracking-wider text-gray-100 leading-none mb-4">Find Your<br/>
+        <span class="text-[#E8B84B]">Next Watch</span>
+      </h1>
+      <p class="text-gray-400 text-sm sm:text-base mb-10 max-w-md mx-auto">
+        Search millions of movies, TV shows, and episodes from the world's largest film database.
+      </p>
+
+      <div class="relative flex gap-2 max-w-xl mx-auto">
+        <div class="relative flex-1">
+          <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input id="search-input" type="text" placeholder="Search movies, shows..." autocomplete="off" class="w-full bg-[#12121A] border border-[#1E1E2E] rounded-xl pl-11 pr-4 py-3.5 text-gray-100 placeholder-gray-500 transition-all text-sm">
+        </div>
+        <button id="search-btn" class="px-5 py-3.5 bg-[#E8B84B] text-[#0A0A0F] font-medium rounded-xl hover:bg-yellow-400  active:scale-95 transition-all text-sm flex-shrink-0">
+          Search
+        </button>
+      </div>
+
+      <div class="flex gap-2 justify-center mt-4 flex-wrap">
+        <button data-type="movie" class="type-chip active-chip px-3 py-1 rounded-full text-xs border transition-all">🎬 Movies</button>
+        <button data-type="series" class="type-chip px-3 py-1 rounded-full text-xs border border-[#1E1E2E] text-gray-400 hover:border-[#E8B84B] hover:text-[#E8B84B] transition-all">📺 Series</button>
+        <button data-type="episode" class="type-chip px-3 py-1 rounded-full text-xs border border-[#1E1E2E] text-gray-400 hover:border-[#E8B84B] hover:text-[#E8B84B] transition-all">🎞 Episodes</button>
+        <button data-type="" class="type-chip px-3 py-1 rounded-full text-xs border border-[#1E1E2E] text-gray-400 hover:border-[#E8B84B] hover:text-[#E8B84B] transition-all">✨ </button>
+
+      </div>
+
+    </div>
+  </section> 
   <script src="config.js"></script>
   <script src="script.js"></script>
 </body>
