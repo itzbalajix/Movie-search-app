@@ -18,23 +18,23 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
         <button id="logo-btn" class="flex items-center gap-2 group">
-          <div class="w-8 h-8 rounded bg-[#E8B84B] flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+          <div class="w-8 h-8 rounded bg-cinema-gold flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
             <svg class="w-5 h-5 text-[#0A0A0F]" fill="currentColor" viewBox="0 0 20 20">
               <path d="M2 6a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 100 4v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2a2 2 0 100-4V6z"/>
             </svg>
           </div>
-          <span class="font-display text-2xl tracking-widest text-[#E8B84B]">CineSearch</span>
+          <span class="font-display text-2xl tracking-widest text-cinema-gold">CineSearch</span>
         </button>
 
         <div class="flex items-center gap-3">
-          <button id="fav-toggle-btn" title="Favourites" class="relative flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#1E1E2E] text-gray-400 hover:text-[#E8B84B] hover:border-[#E8B84B] transition-all text-sm">
+          <button id="fav-toggle-btn" title="Favourites" class="relative flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#1E1E2E] text-gray-400 hover:text-cinema-gold hover:border-cinema-gold transition-all text-sm">
             <svg class="w-5 h-4" fill="currentColor" view="0 0 20 20">
               <path d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"/>
             </svg>
             <span class="hidden sm:inline">Favorites</span>
-            <span id="fav-count" class="hidden absolute -top-1.5 -right-1.5 bg-[#E8B84B] text-[#0A0A0F] text-sm font-bold rounded-full w-4 h-4 items-centre justify-center">0</span>
+            <span id="fav-count" class="hidden absolute -top-1.5 -right-1.5 bg-cinema-gold text-[#0A0A0F] text-sm font-bold rounded-full w-4 h-4 items-centre justify-center">0</span>
           </button>
-          <button id="dark-toggle" title="Toggle theme" class="w-9 h-9 rounded-full border border-[#1E1E2E] flex items-center justify-center text-gray-400 hover:text-[#E8B84B] transition-all">
+          <button id="dark-toggle" title="Toggle theme" class="w-9 h-9 rounded-full border border-[#1E1E2E] flex items-center justify-center text-gray-400 hover:text-cinema-gold transition-all">
             <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
             </svg>
@@ -49,13 +49,13 @@
 
   <section class="relative pt-16 pb-10 overflow-hidden">
     <div class="absolute inset-0 pointer-events-none opacity-5">
-      <div class="absolute top-0 left-1/4 w-px h-full bg-[#E8B84B]"></div>
-      <div class="absolute top-0 right-1/4 w-px h-full bg-[#E8B84B]"></div>
+      <div class="absolute top-0 left-1/4 w-px h-full bg-cinema-gold"></div>
+      <div class="absolute top-0 right-1/4 w-px h-full bg-cinema-gold"></div>
     </div>
     <div class="max-w-3xl mx-auto px-4 text-center">
-      <p class="text-[#E8B84B] text-sm tracking-[0.3rem] uppercase mb-3">Powered by OMDb</p>
+      <p class="text-cinema-gold text-sm tracking-[0.3rem] uppercase mb-3">Powered by OMDb</p>
       <h1 class="font-display text-6xl sm:text-8xl tracking-wider text-gray-100 leading-none mb-4">Find Your<br/>
-        <span class="text-[#E8B84B]">Next Watch</span>
+        <span class="text-cinema-gold">Next Watch</span>
       </h1>
       <p class="text-gray-400 text-sm sm:text-base mb-10 max-w-md mx-auto">
         Search millions of movies, TV shows, and episodes from the world's largest film database.
@@ -68,16 +68,16 @@
           </svg>
           <input id="search-input" type="text" placeholder="Search movies, shows..." autocomplete="off" class="w-full bg-[#12121A] border border-[#1E1E2E] rounded-xl pl-11 pr-4 py-3.5 text-gray-100 placeholder-gray-500 transition-all text-sm">
         </div>
-        <button id="search-btn" class="px-5 py-3.5 bg-[#E8B84B] text-[#0A0A0F] font-medium rounded-xl hover:bg-yellow-400  active:scale-95 transition-all text-sm flex-shrink-0">
+        <button id="search-btn" class="px-5 py-3.5 bg-cinema-gold text-[#0A0A0F] font-medium rounded-xl hover:bg-yellow-400  active:scale-95 transition-all text-sm flex-shrink-0">
           Search
         </button>
       </div>
 
       <div class="flex gap-2 justify-center mt-4 flex-wrap">
         <button data-type="movie" class="type-chip active-chip px-3 py-1 rounded-full text-xs border transition-all">🎬 Movies</button>
-        <button data-type="series" class="type-chip px-3 py-1 rounded-full text-xs border border-[#1E1E2E] text-gray-400 hover:border-[#E8B84B] hover:text-[#E8B84B] transition-all">📺 Series</button>
-        <button data-type="episode" class="type-chip px-3 py-1 rounded-full text-xs border border-[#1E1E2E] text-gray-400 hover:border-[#E8B84B] hover:text-[#E8B84B] transition-all">🎞 Episodes</button>
-        <button data-type="" class="type-chip px-3 py-1 rounded-full text-xs border border-[#1E1E2E] text-gray-400 hover:border-[#E8B84B] hover:text-[#E8B84B] transition-all">✨ All</button>
+        <button data-type="series" class="type-chip px-3 py-1 rounded-full text-xs border border-[#1E1E2E] text-gray-400 hover:border-cinema-gold hover:text-cinema-gold transition-all">📺 Series</button>
+        <button data-type="episode" class="type-chip px-3 py-1 rounded-full text-xs border border-[#1E1E2E] text-gray-400 hover:border-cinema-gold hover:text-cinema-gold transition-all">🎞 Episodes</button>
+        <button data-type="" class="type-chip px-3 py-1 rounded-full text-xs border border-[#1E1E2E] text-gray-400 hover:border-cinema-gold hover:text-cinema-gold transition-all">✨ All</button>
 
       </div>
     </div>
@@ -90,7 +90,7 @@
     </div>
 
     <div id="loading" class="hidden flex flex-col items-center justify-center py-24 gap-4">
-      <div class="w-10 h-10 border-2 border-[#1E1E2E] border-t-[#E8B84B] rounded-full spinner"></div>
+      <div class="w-10 h-10 border-2 border-[#1E1E2E] border-t-cinema-gold rounded-full spinner"></div>
       <p class="text-gray-500 text-xs tracking-widest uppercase">Searching...</p>
     </div>
 
@@ -106,18 +106,18 @@
       <p class="text-gray-600 text-sm max-w-sm mx-auto">Enter a movie title above to discover films, ratings, plots, and more.</p>
       <div class="mt-8 flex flex-wrap gap-2 justify-center">
         <p class="w-full text-xs text-gray-600 uppercase tracking-widest mb-1">Quick searches</p>
-        <button class="quick-search px-3 py-1.5 rounded-full border border-[#1E1E2E] text-gray-400 hover:border-[#E8B84B] hover:text-[#E8B84B] text-xs transition-all">Inception</button>
-        <button class="quick-search px-3 py-1.5 rounded-full border border-[#1E1E2E] text-gray-400 hover:border-[#E8B84B] hover:text-[#E8B84B] text-xs transition-all">The Dark Knight</button>
-        <button class="quick-search px-3 py-1.5 rounded-full border border-[#1E1E2E] text-gray-400 hover:border-[#E8B84B] hover:text-[#E8B84B] text-xs transition-all">Interstellar</button>
-        <button class="quick-search px-3 py-1.5 rounded-full border border-[#1E1E2E] text-gray-400 hover:border-[#E8B84B] hover:text-[#E8B84B] text-xs transition-all">Parasite</button>
-        <button class="quick-search px-3 py-1.5 rounded-full border border-[#1E1E2E] text-gray-400 hover:border-[#E8B84B] hover:text-[#E8B84B] text-xs transition-all">Dune</button>
+        <button class="quick-search px-3 py-1.5 rounded-full border border-[#1E1E2E] text-gray-400 hover:border-cinema-gold hover:text-cinema-gold text-xs transition-all">Inception</button>
+        <button class="quick-search px-3 py-1.5 rounded-full border border-[#1E1E2E] text-gray-400 hover:border-cinema-gold hover:text-cinema-gold text-xs transition-all">The Dark Knight</button>
+        <button class="quick-search px-3 py-1.5 rounded-full border border-[#1E1E2E] text-gray-400 hover:border-cinema-gold hover:text-cinema-gold text-xs transition-all">Interstellar</button>
+        <button class="quick-search px-3 py-1.5 rounded-full border border-[#1E1E2E] text-gray-400 hover:border-cinema-gold hover:text-cinema-gold text-xs transition-all">Parasite</button>
+        <button class="quick-search px-3 py-1.5 rounded-full border border-[#1E1E2E] text-gray-400 hover:border-cinema-gold hover:text-cinema-gold text-xs transition-all">Dune</button>
       </div>
     </div>
 
     <div id="movies-grid" class="grid grid-colos-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5"></div>
     
     <div id="favorites-grid" class="hidden">
-      <h2 class="font-display text-3xl tracking-widest text-[#E8B84B] mb-6">Your Favourites</h2>
+      <h2 class="font-display text-3xl tracking-widest text-cinema-gold mb-6">Your Favourites</h2>
       <div id="fav-cards" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5"></div>
 
       <div id="fav-empty" class="hidden text-center py-16">
@@ -127,13 +127,13 @@
     </div>
 
     <div id="pagination" class="hidden flex items-center justify-center gap-2 mt-10 flex-wrap">
-      <button id="prev-btn" class="px-4 py-2 rounded-lg border border-[#1E1E2E] text-gray-400 hover:border-[#E8B84B] hover:text-[#E8B84B] disabled:opacity-30 disabled:cursor-not-allowed transition-all text-sm flex items-center gap-2">
+      <button id="prev-btn" class="px-4 py-2 rounded-lg border border-[#1E1E2E] text-gray-400 hover:border-cinema-gold hover:text-cinema-gold disabled:opacity-30 disabled:cursor-not-allowed transition-all text-sm flex items-center gap-2">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
         </svg>
       </button>
       <div id="page-numbers" class="flex gap-1 flex-wrap justify-center"></div>
-      <button id="next-btn" class="px-4 py-2 rounded-lg border border-[#1E1E2E] text-gray-400 hover:text-[#E8B84B] disabled:opacity-30 disabled:cursor-not-allowed transition-all text-sm flex items-center gap-2">Next
+      <button id="next-btn" class="px-4 py-2 rounded-lg border border-[#1E1E2E] text-gray-400 hover:text-cinema-gold disabled:opacity-30 disabled:cursor-not-allowed transition-all text-sm flex items-center gap-2">Next
       <svg class="w-4 h4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
       </svg>
@@ -143,13 +143,13 @@
 
   <div id="modal-backdrop" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
     <div id="modal-box" class="bg-[#12121A] border border-[#1E1E2E] rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto relative">
-      <button id="modal-close" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-[#1E1E2E] text-gray-400 hover:text-white hover:bg-[#E8B84B]/20 flex items-center justify-center transition-all">
+      <button id="modal-close" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-[#1E1E2E] text-gray-400 hover:text-white hover:bg-cinema-gold/20 flex items-center justify-center transition-all">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
         </svg>
       </button>
       <div id="modal-loading" class="flex flex-col items-center justify-center py-20 gap-4">
-        <div class="w-8 h-8 border-2 border-[#1E1E2E] border-t-[#E8B84B] rounded-full spinner"></div>
+        <div class="w-8 h-8 border-2 border-[#1E1E2E] border-t-cinema-gold rounded-full spinner"></div>
         <p class="text-gray-500 text-sm tracking-widest uppercase">Loading details...</p>
       </div>
       <div id="modal-content" class="hidden"></div>

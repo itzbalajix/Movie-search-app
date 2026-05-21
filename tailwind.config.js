@@ -8,10 +8,10 @@ tailwind.config = {
       },
       colors: {
         cinema: {
-          gold: '#E8B84B',
-          dark: '#0A0A0F',
-          card: '#12121A',
-          border: '#1E1E2E'
+          gold: 'var(--color-gold)',
+          dark: 'var(--color-dark)',
+          card: 'var(--color-card)',
+          border: 'var(--color-border)'
         }
       },
       keyframes: {
