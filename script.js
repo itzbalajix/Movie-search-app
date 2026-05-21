@@ -64,3 +64,53 @@ const api = {
     return res.json();
   },
 };
+
+const favorites = {
+  KEY: 'cinesearch_favorites',
+
+  getAll() {
+    try {
+      return JSON.parse(localStorage.getItem(this.KEY)) || {}; 
+    } catch {
+      return {};
+    }
+  },
+
+  add(movie) {
+    const all = this.getAll();
+    all[movie.imdbID] = movie;
+    localStorage.setItem(this.KEY, JSON.stringify(all));
+    this.updateBadge();
+  },
+
+  remove(imdbId) {
+    const all = this.getAll();
+    delete all[imdbId];
+    localStorage.setItem(this.KEY, JSON.stringify(all));
+    this.updateBadge();
+  },
+
+  toggle(movie) {
+    if (this.isFav(movie.imdbId)) {
+      this.remove(movie.imdbId); 
+      return false;
+    }
+  },
+
+  isFav(imdbId) {
+    return !!this.getAll()[imdbId];
+  },
+
+  updateBadge() {
+    const count = this.list().length;
+    if(count > 0) {
+      els.favCount.textContent = count > 9 ? '9+' : count;
+      els.favCount.classList.remove('hidden');
+      els.favCount.style.display = 'flex';
+    } else {
+      els.favCount.classList.add('hidden');
+      els.favCount.style.display = 'none';
+    }
+  },
+  
+};
