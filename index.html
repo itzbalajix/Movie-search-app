@@ -77,12 +77,69 @@
         <button data-type="movie" class="type-chip active-chip px-3 py-1 rounded-full text-xs border transition-all">🎬 Movies</button>
         <button data-type="series" class="type-chip px-3 py-1 rounded-full text-xs border border-[#1E1E2E] text-gray-400 hover:border-[#E8B84B] hover:text-[#E8B84B] transition-all">📺 Series</button>
         <button data-type="episode" class="type-chip px-3 py-1 rounded-full text-xs border border-[#1E1E2E] text-gray-400 hover:border-[#E8B84B] hover:text-[#E8B84B] transition-all">🎞 Episodes</button>
-        <button data-type="" class="type-chip px-3 py-1 rounded-full text-xs border border-[#1E1E2E] text-gray-400 hover:border-[#E8B84B] hover:text-[#E8B84B] transition-all">✨ </button>
+        <button data-type="" class="type-chip px-3 py-1 rounded-full text-xs border border-[#1E1E2E] text-gray-400 hover:border-[#E8B84B] hover:text-[#E8B84B] transition-all">✨ All</button>
 
       </div>
-
     </div>
   </section> 
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+    <div id="status-bar" class="hidden flex items-center justify-between mb-6 text-gray-400 border-b border-[#1E1E2E] pb-4">
+      <span id="result-count"></span>
+      <span id="page-info"></span>
+    </div>
+
+    <div id="loading" class="hidden flex flex-col items-center justify-center py-24 gap-4">
+      <div class="w-10 h-10 border-2 border-[#1E1E2E] border-t-[#E8B84B] rounded-full spinner"></div>
+      <p class="text-gray-500 text-xs tracking-widest uppercase">Searching...</p>
+    </div>
+
+    <div id="error-state" class="hidden text-center py-24">
+      <div class="text-6xl mb-4" id="error-icon">🎬</div>
+      <h2 class="font-display text-3xl text-gray-300 tracking-wider mb-2" id="error-title">No Results Found</h2>
+      <p class="text-gray-500 text-sm" id="error-msg">Try a different title or check your spelling.</p>
+    </div>
+
+    <div id="welcome-state" class="text-center py-24">
+      <div class="text-7xl mb-6">🎥</div>
+      <h2 class="font-display text-4xl text-gray-600 tracking-wider mb-3">Lights, Camera, Search!</h2>
+      <p class="text-gray-600 text-sm max-w-sm mx-auto">Enter a movie title above to discover films, ratings, plots, and more.</p>
+      <div class="mt-8 flex flex-wrap gap-2 justify-center">
+        <p class="w-full text-xs text-gray-600 uppercase tracking-widest mb-1">Quick searches</p>
+        <button class="quick-search px-3 py-1.5 rounded-full border border-[#1E1E2E] text-gray-400 hover:border-[#E8B84B] hover:text-[#E8B84B] text-xs transition-all">Inception</button>
+        <button class="quick-search px-3 py-1.5 rounded-full border border-[#1E1E2E] text-gray-400 hover:border-[#E8B84B] hover:text-[#E8B84B] text-xs transition-all">The Dark Knight</button>
+        <button class="quick-search px-3 py-1.5 rounded-full border border-[#1E1E2E] text-gray-400 hover:border-[#E8B84B] hover:text-[#E8B84B] text-xs transition-all">Interstellar</button>
+        <button class="quick-search px-3 py-1.5 rounded-full border border-[#1E1E2E] text-gray-400 hover:border-[#E8B84B] hover:text-[#E8B84B] text-xs transition-all">Parasite</button>
+        <button class="quick-search px-3 py-1.5 rounded-full border border-[#1E1E2E] text-gray-400 hover:border-[#E8B84B] hover:text-[#E8B84B] text-xs transition-all">Dune</button>
+      </div>
+    </div>
+
+    <div id="movies-grid" class="grid grid-colos-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5"></div>
+    
+    <div id="favorites-grid" class="hidden">
+      <h2 class="font-display text-3xl tracking-widest text-[#E8B84B] mb-6">Your Favourites</h2>
+      <div id="fav-cards" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5"></div>
+
+      <div id="fav-empty" class="hidden text-center py-16">
+        <div class="text-5xl mb-4">🤍</div>
+        <p class="text-gray-500">No favourites yet. Heart a movie to save it here.</p>
+      </div>
+    </div>
+
+    <div id="pagination" class="hidden flex items-center justify-center gap-2 mt-10 flex-wrap">
+      <button id="prev-btn" class="px-4 py-2 rounded-lg border border-[#1E1E2E] text-gray-400 hover:border-[#E8B84B] hover:text-[#E8B84B] disabled:opacity-30 disabled:cursor-not-allowed transition-all text-sm flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+      </button>
+      <div id="page-numbers" class="flex gap-1 flex-wrap justify-center"></div>
+      <button id="next-btn" class="px-4 py-2 rounded-lg border border-[#1E1E2E] text-gray-400 hover:text-[#E8B84B] disabled:opacity-30 disabled:cursor-not-allowed transition-all text-sm flex items-center gap-2">Next
+      <svg class="w-4 h4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+      </svg>
+    </button>
+    </div>
+  </main>
   <script src="config.js"></script>
   <script src="script.js"></script>
 </body>
