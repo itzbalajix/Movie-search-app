@@ -139,4 +139,43 @@ const ui = {
       els.favoritesGrid.classList.remove('hidden');
     }
   },
+
+  buildCard(movie, delay = 0) {
+    const isFav = favorites.isFav(movie.imdbID);
+    const poster = movie.Poster && movie.Poster !== 'N/A' ? movie.Poster : `https://placehold.co/300x450/12121A/444?text=${encodeURIComponent(movie.Title || 'No Title')}`;
+
+    const card = document.createElement('article');
+    card.className = 'movie-card relative bg-[#12121A] border border-[#1E1E2E] rounded-xl overflow-hidden cursor-pointer group';
+    card.style.animationDelay = `${delay}ms`;
+    card.dataset.imdbID;
+
+    const titleSafe = this.escHtml(movie.Title || '');
+    const yearSafe = this.escHtml(movie.Year || '—');
+    const typeSafe = this.escHtml(movie.Type || 'movie');
+    const idSafe = this.escHtml(movie.imdbID);
+    const posterSafe = this.escHtml(poster);
+
+    card.innerHTML = `
+    <div class="relative overflow-hidden" style="aspect-ratio:2/3; background:#12121A">
+        <img src="${posterSafe}" alt="${titleSafe}" loading="lazy"
+          class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          onerror="this.src='https://placehold.co/300x450/12121A/444?text=No+Poster'" />
+        <span class="absolute top-2 left-2 bg-black/60 text-gray-200 text-xs px-2 py-0.5 rounded-full backdrop-blur-sm">${yearSafe}</span>
+        <span class="absolute top-2 right-2 bg-yellow-400/80 text-[#0A0A0F] text-xs px-2 py-0.5 rounded-full font-medium capitalize backdrop-blur-sm">${typeSafe}</span>
+        <button class="fav-btn absolute bottom-2 right-2 w-8 h-8 rounded-full flex items-center justify-center transition-all backdrop-blur-sm ${isFav ? 'bg-[#E8B84B] text-[#0A0A0F]' : 'bg-black/50 text-gray-300 hover:bg-[#E8B84B] hover:text-[#0A0A0F]'}"
+          data-imdbid="${idSafe}" data-title="${titleSafe}" data-year="${yearSafe}" data-poster="${posterSafe}" data-type="${typeSafe}"
+          title="${isFav ? 'Remove from favorites' : 'Add to favorites'}" aria-label="Toggle favorite">
+          <svg class="w-4 h-4 pointer-events-none" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+          </svg>
+        </button>
+        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-300 flex items-center justify-center pointer-events-none">
+          <span class="text-white text-xs font-medium tracking-widest uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/50 px-3 py-1.5 rounded-full backdrop-blur-sm">View Details</span>
+        </div>
+      </div>
+      <div class="p-3">
+        <h3 class="text-sm font-medium text-gray-100 leading-tight group-hover:text-[#E8B84B] transition-colors" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${titleSafe}</h3>
+      </div>`;
+      return card;
+  },
 }
