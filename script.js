@@ -555,3 +555,16 @@ document.addEventListener('click', (e) => {
     ui.openModal(card.dataset.imdbid);
   }
 });
+
+els.favToggleBtn.addEventListener('click', () => {
+  if (state.showingFavorites) {
+    state.showingFavorites = false;
+    if (state.query) {
+      performSearch(state.query, state.currentPage);
+    } else {
+      ui.showSection('welcome');
+    }
+  } else {
+    showFavorites();
+  }
+});
