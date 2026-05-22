@@ -27,6 +27,22 @@ A cinematic, production-grade movie search app built with **HTML**, **Tailwind C
 > Search any movie → browse cards → click for full details → save favourites
 
 ---
+### Home Page
+<img width="100%" alt="CineSearch Home" src="https://your-image-link-1.png" />
+
+### Movie Details Modal
+<img width="100%" alt="Movie Details Modal" src="https://your-image-link-2.png" />
+
+### Favorites & Dark Mode
+<img width="100%" alt="Favorites and Dark Mode" src="https://your-image-link-3.png" />
+
+---
+
+## 🌐 Live Demo
+
+🚀 Deployed on Vercel:
+
+👉 https://your-vercel-link.vercel.app
 
 ## ✨ Features
 
