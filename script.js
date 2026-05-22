@@ -8,7 +8,7 @@ const state = {
   darkMode: true,
 }
 
-const $ = ((id) => {document.getElementById(id)});
+const $ = ((id) => document.getElementById(id));
 const els = {
   searchInput: $('search-input'),
   searchBtn: $('search-btn'),
@@ -25,7 +25,7 @@ const els = {
   pageNumbers: $('page-numbers'),
   modalBackdrop: $('modal-backdrop'),
   modalBox: $('modal-box'),
-  modalLoading: $('modal-backdrop'),
+  modalLoading: $('modal-loading'),
   modalContent: $('modal-content'),
   modalClose: $('modal-close'),
   favToggleBtn: $('fav-toggle-btn'),
@@ -91,9 +91,12 @@ const favorites = {
   },
 
   toggle(movie) {
-    if (this.isFav(movie.imdbId)) {
-      this.remove(movie.imdbId); 
+    if (this.isFav(movie.imdbID)) {
+      this.remove(movie.imdbID); 
       return false;
+    } else {
+      this.add(movie);
+      return true;
     }
   },
 
@@ -112,6 +115,10 @@ const favorites = {
       els.favCount.style.display = 'none';
     }
   },
+
+  list() {
+    return Object.values(this.getAll());
+  },
 };
 
 const ui = {
@@ -119,7 +126,7 @@ const ui = {
     const ids = ['loading','error-state','welcome-state','movies-grid','favorites-grid','status-bar','pagination'];
     ids.forEach((id) => {
       const el = $(id);
-      if (id) {
+      if (el) {
         el.classList.add('hidden');
         el.style.display = '';
       }
@@ -147,7 +154,7 @@ const ui = {
     const card = document.createElement('article');
     card.className = 'movie-card relative bg-[#12121A] border border-[#1E1E2E] rounded-xl overflow-hidden cursor-pointer group';
     card.style.animationDelay = `${delay}ms`;
-    card.dataset.imdbID;
+    card.dataset.imdbid = movie.imdbID;
 
     const titleSafe = this.escHtml(movie.Title || '');
     const yearSafe = this.escHtml(movie.Year || '—');
@@ -244,10 +251,10 @@ const ui = {
       const data = await api.getDetails(imdbID);
       if (data.Response === 'False') {
         throw new Error(data.Error || 'Not found');
-        els.modalContent.innerHTML = this.buildModalHTML(data);
-        els.modalLoading.classList.add('hidden');
-        els.modalContent.classList.remove('hidden');
       }
+      els.modalContent.innerHTML = this.buildModalHTML(data);
+      els.modalLoading.classList.add('hidden');
+      els.modalContent.classList.remove('hidden');
 
       const modalFavBtn = els.modalContent.querySelector('.modal-fav-btn');
       if (modalFavBtn) {
@@ -356,7 +363,7 @@ const ui = {
 
   ratingToStars(rating) {
     const filled = Math.round(rating / 2);
-    return Array.from({ length: 5}), (_, i) => (
+    return Array.from({ length: 5 }, (_, i) => 
       `<svg class="w-3.5 h-3.5 ${i < filled ? 'text-[#E8B84B]' : 'text-[#2D2D3E]'}" fill="currentColor" viewBox="0 0 20 20">
          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
        </svg>`).join('');
@@ -446,7 +453,7 @@ async function performSearch(query, page = 1) {
 }
 
 function goToPage(page) {
-  if (pages < 1 || page > state.totalPages) {
+  if (page < 1 || page > state.totalPages) {
     return;
   }
   performSearch(state.query, page);
@@ -582,7 +589,7 @@ els.darkToggle.addEventListener('click', () => {
   els.iconMoon.classList.toggle('hidden', !state.darkMode);
   els.iconSun.classList.toggle('hidden', state.darkMode);
   document.body.style.background = state.darkMode ? '#0A0A0F' : '#F0EBE0';
-  document.body.style.color = state.darkMode ? '' : '#1a1a2e';
+  document.body.style.removeProperty('color');
   localStorage.setItem('cinesearch_dark', String(state.darkMode));
 });
 

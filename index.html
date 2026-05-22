@@ -32,7 +32,7 @@
               <path d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"/>
             </svg>
             <span class="hidden sm:inline">Favorites</span>
-            <span id="fav-count" class="hidden absolute -top-1.5 -right-1.5 bg-cinema-gold text-[#0A0A0F] text-sm font-bold rounded-full w-4 h-4 items-centre justify-center">0</span>
+            <span id="fav-count" class="hidden absolute -top-1.5 -right-1.5 bg-cinema-gold text-[#0A0A0F] text-sm font-bold rounded-full w-4 h-4 items-center justify-center">0</span>
           </button>
           <button id="dark-toggle" title="Toggle theme" class="w-9 h-9 rounded-full border border-[#1E1E2E] flex items-center justify-center text-gray-400 hover:text-cinema-gold transition-all">
             <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -114,7 +114,7 @@
       </div>
     </div>
 
-    <div id="movies-grid" class="grid grid-colos-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5"></div>
+    <div id="movies-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5"></div>
     
     <div id="favorites-grid" class="hidden">
       <h2 class="font-display text-3xl tracking-widest text-cinema-gold mb-6">Your Favourites</h2>
@@ -134,7 +134,7 @@
       </button>
       <div id="page-numbers" class="flex gap-1 flex-wrap justify-center"></div>
       <button id="next-btn" class="px-4 py-2 rounded-lg border border-[#1E1E2E] text-gray-400 hover:text-cinema-gold disabled:opacity-30 disabled:cursor-not-allowed transition-all text-sm flex items-center gap-2">Next
-      <svg class="w-4 h4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
       </svg>
     </button>
@@ -143,11 +143,14 @@
 
   <div id="modal-backdrop" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
     <div id="modal-box" class="bg-[#12121A] border border-[#1E1E2E] rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto relative">
-      <button id="modal-close" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-[#1E1E2E] text-gray-400 hover:text-white hover:bg-cinema-gold/20 flex items-center justify-center transition-all">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-        </svg>
-      </button>
+      <div class="sticky top-0 z-20 flex justify-end px-4 pt-4 pb-2 bg-[#12121A] rounded-t-2xl border-b border-[#1E1E2E1]/50">
+    <button id="modal-close"
+          class="w-8 h-8 rounded-full bg-[#1E1E2E] text-gray-400 hover:text-white hover:bg-cinema-gold/20 flex items-center justify-center transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
       <div id="modal-loading" class="flex flex-col items-center justify-center py-20 gap-4">
         <div class="w-8 h-8 border-2 border-[#1E1E2E] border-t-cinema-gold rounded-full spinner"></div>
         <p class="text-gray-500 text-sm tracking-widest uppercase">Loading details...</p>
