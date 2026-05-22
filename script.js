@@ -232,4 +232,50 @@ const ui = {
     pages.push(total);
     return pages;
   },
+
+  async openModal(imdbID) {
+    els.modalBackdrop.classList.remove('hidden');
+    els.modalBackdrop.style.display = 'flex';
+    els.modalLoading.classList.remove('hidden');
+    els.modalContent.classList.add('hidden');
+    document.body.style.overflow = 'hidden';
+
+    try {
+      const data = await api.getDetails(imdbID);
+      if (data.Response === 'False') {
+        throw new Error(data.Error || 'Not found');
+        els.modalContent.innerHTML = this.buildModalHTML(data);
+        els.modalLoading.classList.add('hidden');
+        els.modalContent.classList.remove('hidden');
+      }
+
+      const modalFavBtn = els.modalContent.querySelector('.modal-fav-btn');
+      if (modalFavBtn) {
+        modalFavBtn.addEventListener('click', () => {
+          const movie = {imdbID: data.imdbID, Title: data.Title, Year: data.Year, Poster: data.Poster, Type: data.Type};
+          const nowFav = favorites.toggle(movie);
+          updateFavBtnUI(modalFavBtn, nowFav, true);
+          document.querySelectorAll(`.fav-btn[data-imdbid="${data.imdbID}"]`).forEach((b) => {
+            updateFavBtnUI(b, nowFav, false)
+          });
+        });
+      }
+    } catch (err) {
+      els.modalLoading.innerHTML = `<div class="text-center py-10"><div class="text-4xl mb-3">⚠️</div><p class="text-gray-400 text-sm">${this.escHtml(err.message)}</p></div>`;
+    }
+  },
+
+  closeModal() {
+    els.modalBackdrop.classList.add('hidden');
+    els.modalBackdrop.style.display = 'none';
+    document.body.style.overflow = '';
+    els.modalContent.innerHTML = '';
+    els.modalContent.classList.add('hidden');
+    els.modalLoading.classList.remove('hidden');
+    els.modalLoading.innerHTML = `
+      <div class="flex flex-col items-center justify-center py-20 gap-4">
+        <div class="w-8 h-8 border-2 border-[#1E1E2E] border-t-[#E8B84B] rounded-full spinner"></div>
+        <p class="text-gray-500 text-xs tracking-widest uppercase">Loading details…</p>
+      </div>`;
+  },
 }
