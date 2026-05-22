@@ -376,3 +376,21 @@ const ui = {
       return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     },
 };
+
+function updateFavBtnUI(btn, isFav, isModal = false) {
+  if (isFav) {
+    btn.style.background = '#E8B84B';
+    btn.style.color = '#0A0A0F';
+    btn.style.borderColor = '#E8B84B';
+    btn.title = 'Remove from favorites';
+  } else {
+    btn.style.background = isModal ? 'transparent' : 'rgba(0,0,0,0.5)';
+    btn.style.color = '#9CA3AF';
+    btn.style.borderColor = '#1E1E2E';
+    btn.title = 'Add to favorites';
+  }
+  const svg = btn.querySelector('svg');
+  if (svg) {
+    svg.setAttribute('fill', isFav ? 'currentColor' : 'none');
+  }
+}
