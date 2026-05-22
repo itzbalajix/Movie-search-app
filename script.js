@@ -585,3 +585,18 @@ els.darkToggle.addEventListener('click', () => {
   document.body.style.color = state.darkMode ? '' : '#1a1a2e';
   localStorage.setItem('cinesearch_dark', String(state.darkMode));
 });
+
+(function init() {
+  favorites.updateBadge();
+  ui.showSection('welcome');
+
+  const saved = localStorage.getItem('cinesearch_dark');
+  if (saved === 'false') {
+    state.darkMode = false;
+    document.documentElement.classList.remove('dark');
+    els.iconMoon.classList.add('hidden');
+    els.iconSun.classList.remove('hidden');
+    document.body.style.background = '#F0EBE0';
+    document.body.style.color = '#1a1a2e';
+  }
+}) ();
