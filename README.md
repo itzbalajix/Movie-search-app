@@ -28,13 +28,11 @@ A cinematic, production-grade movie search app built with **HTML**, **Tailwind C
 
 ---
 ### Home Page
-<img width="100%" alt="CineSearch Home" src="https://your-image-link-1.png" />
+<img width="100%" alt="CineSearch Home" src="screenshots/Movie-app-01.png" />
 
-### Movie Details Modal
-<img width="100%" alt="Movie Details Modal" src="https://your-image-link-2.png" />
+<img width="100%" alt="Movie Details Modal" src="screenshots/Movie-app-02.png" />
 
-### Favorites & Dark Mode
-<img width="100%" alt="Favorites and Dark Mode" src="https://your-image-link-3.png" />
+<img width="100%" alt="Favorites and Dark Mode" src="screenshots/Movie-app-03.png" />
 
 ---
 
@@ -42,7 +40,7 @@ A cinematic, production-grade movie search app built with **HTML**, **Tailwind C
 
 🚀 Deployed on Vercel:
 
-👉 https://your-vercel-link.vercel.app
+👉 (https://movie-search-app-flame-psi.vercel.app/)
 
 ## ✨ Features
 
