@@ -451,3 +451,16 @@ function goToPage(page) {
   }
   performSearch(state.query, page);
 }
+
+function showFavorites() {
+  state.showingFavorites = true;
+  ui.showSection('favorites');
+  const favList = favorites.list();
+  if (!favList.length) {
+    els.favCards.innerHTML = '';
+    els.favEmpty.classList.remove('hidden');
+  } else {
+    els.favEmpty.classList.add('hidden');
+    ui.renderCards(favList, els.favCards);
+  }
+}
