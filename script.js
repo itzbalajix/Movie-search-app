@@ -394,3 +394,53 @@ function updateFavBtnUI(btn, isFav, isModal = false) {
     svg.setAttribute('fill', isFav ? 'currentColor' : 'none');
   }
 }
+
+async function performSearch(query, page = 1) {
+  if (!query.trim()) {
+    return;
+  }
+  state.query = query.trim();
+  state.currentPage = page;
+  state.showingFavorites = false;
+  ui.showSection('loading');
+
+  try {
+    const data = await api.search(state.query, state.type, page);
+
+    if (data.Response === 'False') {
+      const msg = data.Error || 'No results found';
+      if (msg.toLowerCase().includes('not found') || msg.toLowerCase().includes('too many')) {
+        ui.setError('No Results Found', `No matches for "${state.query}". Try a different title.`, '🔍');
+      } else if (msg.toLowerCase().includes('key') || msg.toLowerCase().includes('limit')) {
+        ui.setError('API Key Required', 'The demo key has hit its daily limit. Get a free key at omdbapi.com and update CONFIG.API_KEY in script.js.', '🔑');
+      } else {
+        ui.setError('Something went wrong', msg, '⚠️');
+      }
+      return;
+    }
+
+    state.totalResults = parseInt(data.totalResults, 10) || 0;
+    state.totalPages = Math.ceil(state.totalResults / CONFIG.RESULTS_PER_PAGE);
+
+    ui.showSection('results');
+    ui.renderCards(data.Search, els.moviesGrid);
+
+    const start = (page - 1) * CONFIG.RESULTS_PER_PAGE + 1;
+    const end = Math.min(page * CONFIG.RESULTS_PER_PAGE, state.totalResults);
+    els.resultCount.textContent = `Showing ${start}–${end} of ${state.totalResults.toLocaleString()} results for "${state.query}"`;
+    els.pageInfo.textContent = `Page ${page} of ${state.totalPages}`;
+
+    if (state.totalPages > 1) {
+      ui.renderPagination(page, state.totalPages);
+      els.pagination.classList.remove('hidden');
+      els.pagination.style.display = 'flex';
+    } else {
+      els.pagination.classList.add('hidden');
+    }
+
+    els.moviesGrid.scrollIntoView({behavior: 'smooth', block: 'start'});
+  } catch (err) {
+    console.log('Search error:', err);
+    ui.setError('Network Error', 'Could not reach the OMDb API. Check your connection and try again.', '🌐');
+  }
+}
