@@ -499,3 +499,21 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+document.querySelectorAll('.type-chip').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.type-chip').forEach((b) => {
+      b.classList.remove('active-chip');
+      b.style.borderColor = '#1E1E2E';
+      b.style.color = '#9CA3AF';
+      b.style.background = 'transparent';
+    });
+    btn.classList.add('active-chip');
+    btn.style.borderColor = '#E8B84B';
+    btn.style.color = '#E8B84B';
+    btn.style.background = 'rgba(232,184,75,0.1)';
+    state.type = btn.dataset.type;
+    if (state.query) {
+      performSearch(state.query, 1);
+    }
+  });
+});
