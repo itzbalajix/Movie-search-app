@@ -178,4 +178,18 @@ const ui = {
       </div>`;
       return card;
   },
+
+  renderCards(movies, targetEl) {
+    targetEl.innerHTML = '';
+    movies.forEach((movie, i) => {
+      const card = this.buildCard(movie, i * 55);
+      targetEl.appendChild(card);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          card.classList.add('visible')
+        });
+      });
+    });
+  },
+  
 }
