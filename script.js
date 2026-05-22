@@ -576,3 +576,12 @@ els.logoBtn.addEventListener('click', () => {
   ui.showSection('welcome');
 });
 
+els.darkToggle.addEventListener('click', () => {
+  state.darkMode = !state.darkMode;
+  document.documentElement.classList.toggle('dark', state.darkMode);
+  els.iconMoon.classList.toggle('hidden', !state.darkMode);
+  els.iconSun.classList.toggle('hidden', state.darkMode);
+  document.body.style.background = state.darkMode ? '#0A0A0F' : '#F0EBE0';
+  document.body.style.color = state.darkMode ? '' : '#1a1a2e';
+  localStorage.setItem('cinesearch_dark', String(state.darkMode));
+});
