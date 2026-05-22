@@ -112,5 +112,31 @@ const favorites = {
       els.favCount.style.display = 'none';
     }
   },
-  
 };
+
+const ui = {
+  showSection(section) {
+    const ids = ['loading','error-state','welcome-state','movies-grid','favorites-grid','status-bar','pagination'];
+    ids.forEach((id) => {
+      const el = $(id);
+      if (id) {
+        el.classList.add('hidden');
+        el.style.display = '';
+      }
+    });
+    if (section === 'loading') {
+      els.loading.classList.remove('hidden');
+      els.loading.style.display = 'flex';
+    } else if (section === 'error') {
+      els.errorState.classList.remove('hidden');
+    } else if (section === 'welcome') {
+      els.welcomeState.classList.remove('hidden');
+    } else if (section === 'results') {
+      els.moviesGrid.classList.remove('hidden');
+      els.statusBar.classList.remove('hidden');
+      els.statusBar.style.display = 'flex';
+    } else if (section === 'favorites') {
+      els.favoritesGrid.classList.remove('hidden');
+    }
+  },
+}
