@@ -526,3 +526,32 @@ document.querySelectorAll('.quick-search').forEach ((btn) => {
   });
 });
 
+document.addEventListener('click', (e) => {
+  const favBtn = e.target.closest('.fav-btn');
+  if (favBtn) {
+    e.stopPropagation();
+    const movie = {
+      imdbID: favBtn.dataset.imdbid,
+      Title: favBtn.dataset.title,
+      Year: favBtn.dataset.year,
+      Poster: favBtn.dataset.poster,
+      Type: favBtn.dataset.type,
+    };
+    const nowFav = favorites.toggle(movie);
+    updateFavBtnUI(favBtn, nowFav, false);
+    document.querySelectorAll(`.fav-btn[data-imdbid="${movie.imdbID}"]`).forEach((b) => {
+      if (b !== favBtn) {
+        updateFavBtnUI(b, nowFav, false);
+      }
+    });
+    if (state.showingFavorites) {
+      showFavorites();
+    }
+    return;
+  }
+
+  const card = e.target.closest('.movie-card');
+  if (card && card.dataset.imdbid) {
+    ui.openModal(card.dataset.imdbid);
+  }
+});
