@@ -568,3 +568,11 @@ els.favToggleBtn.addEventListener('click', () => {
     showFavorites();
   }
 });
+
+els.logoBtn.addEventListener('click', () => {
+  state.showingFavorites = false;
+  state.query = '';
+  els.searchInput.value = '';
+  ui.showSection('welcome');
+});
+
