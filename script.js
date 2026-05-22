@@ -444,3 +444,10 @@ async function performSearch(query, page = 1) {
     ui.setError('Network Error', 'Could not reach the OMDb API. Check your connection and try again.', '🌐');
   }
 }
+
+function goToPage(page) {
+  if (pages < 1 || page > state.totalPages) {
+    return;
+  }
+  performSearch(state.query, page);
+}
