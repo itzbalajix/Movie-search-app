@@ -191,5 +191,27 @@ const ui = {
       });
     });
   },
-  
+
+  renderPagination(current, total) {
+    els.prevBtn.disabled = current <= 1;
+    els.nextBtn.disabled = current >= total;
+    els.pageNumbers.innerHTML = '';
+    this.pageRange(current, total).forEach((n) => {
+      if (n === '...') {
+        const dot = document.createElement('span');
+        dot.className = 'px-2 text-gray-500 self-center text-sm';
+        dot.textContent = '...';
+        els.pageNumbers.appendChild(dot);
+        return;
+      }
+      const btn = document.createElement('button');
+      btn.textContent = n;
+      btn.dataset.page = n;
+      btn.className = `w-9 h-9 rounded-lg text-sm transition-all border ${n === current ? 'bg-[#E8B84B] text-[#0A0A0F] border-[#E8B84B]' : 'border-[#1E1E2E] text-gray-400 hover:border-[#E8B84B] hover:text-[#E8B84B]'}`;
+      btn.addEventListener('click', () => {
+        goToPage(n)
+      });
+      els.pageNumbers.appendChild(btn);
+    });
+  },
 }
