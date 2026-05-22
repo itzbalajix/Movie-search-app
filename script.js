@@ -346,4 +346,11 @@ const ui = {
         </a>
       </div>`;
   },
+
+  detailRow(label, value) {
+    if (!value || value === 'N/A'){
+      return '';
+    }
+    return `<div><span class="text-gray-500 text-xs uppercase tracking-wider block mb-0.5">${label}</span><span class="text-gray-200">${this.escHtml(value)}</span></div>`;
+  },
 }
