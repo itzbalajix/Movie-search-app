@@ -517,3 +517,12 @@ document.querySelectorAll('.type-chip').forEach((btn) => {
     }
   });
 });
+
+document.querySelectorAll('.quick-search').forEach ((btn) => {
+  btn.addEventListener('click', () => {
+    const q = btn.textContent.trim();
+    els.searchInput.value = q;
+    performSearch(q);
+  });
+});
+
