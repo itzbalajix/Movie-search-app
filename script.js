@@ -278,4 +278,72 @@ const ui = {
         <p class="text-gray-500 text-xs tracking-widest uppercase">Loading details…</p>
       </div>`;
   },
+
+  buildModalHTML(d) {
+    const isFav = favorites.isFav(d.imdbID);
+    const poster = d.Poster && d.Poster !== 'N/A' ? d.Poster : null;
+    const rating = d.imdbRating && d.imdbRating !== 'N/A' ? parseFloat(d.imdbRating) : null;
+    const extraRatings = (d.Ratings || []).filter((r) => r.Source !== 'Internet Movie Database');
+
+    return `
+      <div class="flex flex-col sm:flex-row gap-6 p-6">
+        ${poster ? `
+          <div class="flex-shrink-0 w-full sm:w-40 rounded-xl overflow-hidden border border-[#1E1E2E]">
+            <img src="${this.escHtml(poster)}" alt="${this.escHtml(d.Title)}" class="w-full object-cover" />
+          </div>` : ''}
+        <div class="flex-1 min-w-0">
+          <div class="flex items-start justify-between gap-3 mb-1">
+            <h2 class="font-display text-3xl text-gray-100 tracking-wider leading-tight">${this.escHtml(d.Title)}</h2>
+            <button class="modal-fav-btn flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center transition-all border ${isFav ? 'bg-[#E8B84B] text-[#0A0A0F] border-[#E8B84B]' : 'border-[#1E1E2E] text-gray-400 hover:border-[#E8B84B] hover:text-[#E8B84B]'}"
+              title="${isFav ? 'Remove from favorites' : 'Add to favorites'}">
+              <svg class="w-4 h-4 pointer-events-none" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-4 text-xs">
+            ${d.Year ? `<span class="px-2 py-0.5 rounded-full bg-[#1E1E2E] text-gray-300">${this.escHtml(d.Year)}</span>` : ''}
+            ${d.Runtime && d.Runtime !== 'N/A' ? `<span class="px-2 py-0.5 rounded-full bg-[#1E1E2E] text-gray-300">⏱ ${this.escHtml(d.Runtime)}</span>` : ''}
+            ${d.Rated && d.Rated !== 'N/A' ? `<span class="px-2 py-0.5 rounded-full bg-[#1E1E2E] text-gray-300">${this.escHtml(d.Rated)}</span>` : ''}
+            ${d.Type ? `<span class="px-2 py-0.5 rounded-full bg-yellow-400/20 text-yellow-400 capitalize">${this.escHtml(d.Type)}</span>` : ''}
+          </div>
+          ${rating ? `
+            <div class="flex items-center gap-2 mb-4">
+              <span class="text-2xl font-display text-[#E8B84B] tracking-widest">${rating.toFixed(1)}</span>
+              <div class="flex gap-0.5">${this.ratingToStars(rating)}</div>
+              ${d.imdbVotes && d.imdbVotes !== 'N/A' ? `<span class="text-gray-500 text-xs">(${d.imdbVotes} votes)</span>` : ''}
+            </div>` : ''}
+          ${extraRatings.length ? `
+            <div class="flex flex-wrap gap-3 mb-4">
+              ${extraRatings.map(r => `<div class="text-xs"><span class="text-gray-500">${this.escHtml(r.Source)}</span><span class="ml-1 text-gray-200 font-medium">${this.escHtml(r.Value)}</span></div>`).join('')}
+            </div>` : ''}
+          ${d.Genre && d.Genre !== 'N/A' ? `
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              ${d.Genre.split(',').map(g => `<span class="px-2 py-0.5 rounded-full bg-[#1E1E2E] text-gray-300 text-xs">${this.escHtml(g.trim())}</span>`).join('')}
+            </div>` : ''}
+        </div>
+      </div>
+      ${d.Plot && d.Plot !== 'N/A' ? `
+        <div class="px-6 pb-4">
+          <h3 class="text-xs text-gray-500 uppercase tracking-widest mb-2">Plot</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">${this.escHtml(d.Plot)}</p>
+        </div>` : ''}
+      <div class="px-6 pb-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm border-t border-[#1E1E2E] pt-5 mt-2">
+        ${this.detailRow('Director', d.Director)}
+        ${this.detailRow('Writers', d.Writer)}
+        ${this.detailRow('Actors', d.Actors)}
+        ${this.detailRow('Country', d.Country)}
+        ${this.detailRow('Language', d.Language)}
+        ${this.detailRow('Released', d.Released)}
+        ${this.detailRow('Box Office', d.BoxOffice)}
+        ${this.detailRow('Awards', d.Awards)}
+      </div>
+      <div class="px-6 pb-6 flex justify-end">
+        <a href="https://www.imdb.com/title/${this.escHtml(d.imdbID)}/" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-xs text-[#E8B84B] hover:underline">
+          View on IMDb
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+      </div>`;
+  },
 }
